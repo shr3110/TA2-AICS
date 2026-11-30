@@ -1,0 +1,10 @@
+langgraph
+chromadb
+sentence-transformers
+streamlit
+python-dotenv
+pydantic
+pandas
+requests
+openai
+anthropic
