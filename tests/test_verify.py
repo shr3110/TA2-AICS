@@ -37,3 +37,11 @@ def test_invalid_json_falls_back_safely(monkeypatch):
 def test_abstention_has_no_claims_and_is_detected():
     assert v.extract_claims("The available ATT&CK records do not contain enough information to answer this.") == []
     assert v.is_abstention("The available ATT&CK records do not contain enough information to answer this.")
+
+
+def test_empty_claim_extraction_falls_back_to_sentences_instead_of_skipping_verification(monkeypatch):
+    monkeypatch.setattr(llm, "call_llm", lambda s, u, max_tokens=1024: '{"claims": []}')
+    claims = v.extract_claims("Process Injection (T1055) is associated with the Stealth and Privilege Escalation tactics [T1055].")
+    assert len(claims) == 1 and "Process Injection" in claims[0]
+    monkeypatch.setattr(llm, "call_llm", lambda s, u, max_tokens=1024: "garbage")
+    assert v.extract_claims("First sentence is long enough. * A bullet that is long enough too.") != []

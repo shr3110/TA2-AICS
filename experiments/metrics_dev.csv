@@ -1,0 +1,5 @@
+﻿system,category,n,errors,correctness,abstention_rate,abstention_correctness,false_abstention_rate,context_recall,context_precision,claims_checked,unsupported_claims,contradicted_claims,unsupported_claim_rate_pct,faithfulness,latency_mean_s,latency_median_s,llm_calls_mean
+agentic,ALL,5,0,0.8,0.2,,0.2,0.8,0.16,4,0,0,0.0,1.0,1.668,1.21,3.8
+agentic,direct,5,0,0.8,0.2,,0.2,0.8,0.16,4,0,0,0.0,1.0,1.668,1.21,3.8
+traditional,ALL,5,0,0.8,0.2,,0.2,0.8,0.16,4,0,0,0.0,1.0,1.48,0.99,
+traditional,direct,5,0,0.8,0.2,,0.2,0.8,0.16,4,0,0,0.0,1.0,1.48,0.99,

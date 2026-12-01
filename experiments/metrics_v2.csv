@@ -1,0 +1,13 @@
+﻿system,category,n,errors,correctness,abstention_rate,abstention_correctness,false_abstention_rate,context_recall,context_precision,claims_checked,unverified_answers,unsupported_claims,contradicted_claims,unsupported_claim_rate_pct,faithfulness,latency_mean_s,latency_median_s,llm_calls_mean
+agentic,ALL,40,0,1.0,0.275,1.0,0.0,0.755,0.291,95,0,0,0,0.0,1.0,3.866,0.09,3.95
+agentic,ambiguous,6,0,1.0,0.0,,0.0,0.636,0.3,34,0,0,0,0.0,1.0,0.058,0.05,4.333
+agentic,direct,12,0,1.0,0.0,,0.0,0.906,0.233,19,0,0,0,0.0,1.0,2.391,0.03,4.25
+agentic,multi,10,0,1.0,0.0,,0.0,0.624,0.38,41,0,0,0,0.0,1.0,8.269,1.42,4.3
+agentic,premise,6,0,1.0,0.833,,,0.8,0.24,1,0,0,0,0.0,1.0,7.062,1.46,3.333
+agentic,unanswerable,6,0,1.0,1.0,1.0,,,,0,0,0,0,,,0.088,0.09,3.0
+traditional,ALL,40,0,0.975,0.3,1.0,0.0,0.725,0.279,95,0,1,2,3.2,0.968,0.617,0.04,
+traditional,ambiguous,6,0,0.833,0.0,,0.0,0.469,0.233,36,0,0,0,0.0,1.0,0.048,0.04,
+traditional,direct,12,0,1.0,0.0,,0.0,0.906,0.233,20,0,1,0,5.0,0.95,0.632,0.03,
+traditional,multi,10,0,1.0,0.0,,0.0,0.624,0.38,39,0,0,2,5.1,0.949,1.275,1.35,
+traditional,premise,6,0,1.0,1.0,,,0.8,0.24,0,0,0,0,,,0.643,0.6,
+traditional,unanswerable,6,0,1.0,1.0,1.0,,,,0,0,0,0,,,0.032,0.03,

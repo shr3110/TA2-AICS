@@ -120,6 +120,7 @@ def compute_metrics(rows: list[dict]) -> list[dict]:
             claims = sum(sum(r["audit"]["summary"].values()) for r in ok)
             uns = sum(r["audit"]["summary"]["unsupported"] for r in ok)
             con = sum(r["audit"]["summary"]["contradicted"] for r in ok)
+            unverified = sum(1 for r in ok if not r["abstained"] and sum(r["audit"]["summary"].values()) == 0)
             lat = [r["latency_s"] for r in ok]
             table.append({
                 "system": system, "category": cat, "n": len(g), "errors": len(g) - len(ok),
@@ -128,7 +129,7 @@ def compute_metrics(rows: list[dict]) -> list[dict]:
                 "abstention_correctness": _mean(r["abstained"] for r in abs_q),
                 "false_abstention_rate": _mean(r["abstained"] for r in ans_q),
                 "context_recall": _mean(rec), "context_precision": _mean(prec),
-                "claims_checked": claims, "unsupported_claims": uns, "contradicted_claims": con,
+                "claims_checked": claims, "unverified_answers": unverified, "unsupported_claims": uns, "contradicted_claims": con,
                 "unsupported_claim_rate_pct": round(100 * (uns + con) / claims, 1) if claims else None,
                 "faithfulness": round(1 - (uns + con) / claims, 3) if claims else None,
                 "latency_mean_s": _mean(lat), "latency_median_s": round(statistics.median(lat), 2) if lat else None,
@@ -169,12 +170,12 @@ def write_reports(rows: list[dict], out: Path, tag: str) -> None:
     _write_csv(out / f"per_question_{tag}.csv", per_q)
 
     lines = [f"# Results ({tag})", "", "Automatic LLM-judge and claim audit; confirm with the manual audit sample.", "",
-             "| system | category | n | err | correct | abstain | abst.corr | false abst | ctx recall | ctx prec | claims | unsupp % | latency s |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| system | category | n | err | correct | abstain | abst.corr | false abst | ctx recall | ctx prec | claims | unverified | unsupp % | latency s |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in metrics:
         lines.append(f"| {m['system']} | {m['category']} | {m['n']} | {m['errors']} | {m['correctness']} | {m['abstention_rate']} | "
                      f"{m['abstention_correctness']} | {m['false_abstention_rate']} | {m['context_recall']} | {m['context_precision']} | "
-                     f"{m['claims_checked']} | {m['unsupported_claim_rate_pct']} | {m['latency_mean_s']} |")
+                     f"{m['claims_checked']} | {m['unverified_answers']} | {m['unsupported_claim_rate_pct']} | {m['latency_mean_s']} |")
     bad = [r for r in rows if not r["error"] and r["judge"]["label"] != "correct"]
     lines += ["", "## Error cases (judge label != correct)", ""]
     for r in sorted(bad, key=lambda r: (r["id"], r["system"])):

@@ -49,12 +49,20 @@ def _excerpt_ok(excerpt: str, record_text: str) -> bool:
     return sum(w in pool for w in ex) / len(ex) >= EXCERPT_MIN_OVERLAP
 
 
+def _fallback_claims(answer: str) -> list[str]:
+    """If the model returns no claims (or invalid JSON) for a real answer, check its sentences/bullets instead of
+    leaving it unverified. Cruder than LLM extraction, but never skips verification."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+", answer)
+    parts = [re.sub(r"^[\s*\-\u2022\d.)]+", "", p).strip() for p in parts]
+    return [p for p in parts if len(p) >= 15][:MAX_CLAIMS]
+
+
 def extract_claims(answer: str) -> list[str]:
     if not answer.strip() or is_abstention(answer):
         return []
     out = llm.call_json(CLAIMS_SYSTEM, f"Answer:\n{answer}", ClaimList, ClaimList())
     claims = [c.strip() for c in out.claims if c and c.strip()]
-    return claims[:MAX_CLAIMS]
+    return (claims or _fallback_claims(answer))[:MAX_CLAIMS]
 
 
 def verify_claims(claims: list[str], docs: list[dict]) -> list[dict]:
